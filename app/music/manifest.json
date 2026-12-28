@@ -1,0 +1,12 @@
+{
+  "tracks": [
+    { "title": "موسيقى هادئة", "file": "myspirit-calm-loop.m4a" },
+    { "title": "هدوء الكنيسة", "file": "a-church-loop.m4a" },
+    { "title": "ترانيم آلة", "file": "b-hymn-loop.m4a" },
+    { "title": "صلاة الصمت", "file": "c-silence-loop.m4a" },
+    { "title": "مزمور هادي", "file": "d-psalm-loop.m4a" },
+    { "title": "سلام", "file": "e-peace-loop.m4a" },
+    { "title": "تأمل الصباح", "file": "f-morning-loop.m4a" },
+    { "title": "نسمة", "file": "g-breeze-loop.m4a" }
+  ]
+}
