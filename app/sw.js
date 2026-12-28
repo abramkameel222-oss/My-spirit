@@ -13,7 +13,7 @@
  * fetch handler below. */
 // معرّف البناء بيتغيّر كل مرة (vite.config.ts)، فالـservice worker
 // بيعمل cache جديد ويمسح القديم، والتحديث بيوصل للمستخدم على طول.
-const CACHE = "my-spirit-1798489846082";
+const CACHE = "my-spirit-1798490253393";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html"];
 
 // البيانات الأساسية لكل الشاشات: بتتخزن كاملة عشان تفتح من غير نت.
@@ -127,11 +127,14 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
-    ).then(() => self.clients.claim()),
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // بعد ما التطبيق يبقى شغال، بنخزّن البيانات كلها في الخلفية عشان أي شاشة
+    // تفتح أوفلاين من أول مرة، مش بعد ما تتفتح أونلاين مرة.
+    await precacheAll();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
