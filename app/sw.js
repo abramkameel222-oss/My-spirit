@@ -11,7 +11,9 @@
  * psalmody parts and the reading music, so a slow connection still gets the
  * important things first. Anything that fails is cached on first use by the
  * fetch handler below. */
-const CACHE = "my-spirit-v5";
+// معرّف البناء بيتغيّر كل مرة (vite.config.ts)، فالـservice worker
+// بيعمل cache جديد ويمسح القديم، والتحديث بيوصل للمستخدم على طول.
+const CACHE = "my-spirit-1798489846082";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./offline.html"];
 
 // البيانات الأساسية لكل الشاشات: بتتخزن كاملة عشان تفتح من غير نت.
